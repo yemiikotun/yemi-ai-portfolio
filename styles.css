@@ -1,0 +1,129 @@
+/* Yemi Ikotun — AI Portfolio
+   Direction C, "Three Rooms": cream ground, one color per entry. */
+
+:root {
+  --cream: #FBF7F0;
+  --sand: #EDE4D3;
+  --ink: #23211D;
+  --ink-soft: #4B463D;
+  --forest: #1E4D3A;
+  --plum: #5B2A4E;
+  --sun: #F2C14E;
+  --gutter: clamp(20px, 5vw, 32px);
+  --max: 1120px;
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 17px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+p { margin: 0; text-wrap: pretty; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
+.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; background: var(--ink); color: var(--cream); padding: 10px 16px; z-index: 10; }
+
+/* Header */
+.site-header .wrap { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: center; padding-block: 12px; }
+.site-header .name { font-family: var(--serif); font-weight: 600; font-size: 20px; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.site-header nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500; font-size: 15px; }
+.site-header nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 500; text-decoration: none; border: 1.5px solid currentColor; transition: transform .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-solid { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* Hero */
+.hero .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: clamp(28px, 5vw, 56px); align-items: end; padding-block: clamp(40px, 8vw, 88px) clamp(32px, 5vw, 56px); }
+.hero h1 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(48px, 8vw, 92px); line-height: .98; letter-spacing: -.02em; }
+.name-row { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 24px); }
+.headshot { flex: none; width: clamp(68px, 9vw, 96px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 2px solid var(--ink); }
+.hero .cred { font-size: clamp(18px, 2vw, 20px); color: var(--ink-soft); margin-top: 16px; }
+.hero .btn-row { margin-top: 24px; }
+.hero .focus { display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1.5px solid var(--ink); }
+
+/* How I work with AI */
+.approach { background: var(--sand); }
+.approach .wrap { display: flex; flex-wrap: wrap; gap: 16px 56px; padding-block: clamp(40px, 6vw, 64px); }
+.approach h2 { flex: 1 1 220px; margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 3vw, 34px); line-height: 1.15; }
+.approach p { flex: 3 1 440px; min-width: 0; font-family: var(--serif); font-size: clamp(18px, 2vw, 21px); line-height: 1.6; }
+
+/* Entry cards */
+.cards .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 20px; padding-block: clamp(40px, 6vw, 64px); }
+.card { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 200px; padding: 24px; border-radius: 24px; text-decoration: none; transition: transform .2s ease; }
+.card:hover { transform: translateY(-3px); }
+.card .card-title { font-family: var(--serif); font-size: clamp(28px, 3vw, 34px); line-height: 1.1; }
+.card .more { font-size: 15px; font-weight: 500; }
+
+/* Entry themes */
+.t-forest { --bg: var(--forest); --fg: var(--cream); --panel: #FBF7F0; --panel-fg: var(--ink); }
+.t-plum   { --bg: var(--plum);   --fg: var(--cream); --panel: #FBF7F0; --panel-fg: var(--ink); }
+/* Nemo's World: charcoal room, sunflower as the accent only */
+.t-sun    { --bg: var(--ink);    --fg: var(--cream); --panel: #FBF7F0; --panel-fg: var(--ink); --accent: var(--sun); }
+.card, .entry { background: var(--bg); color: var(--fg); }
+.t-sun .eyebrow { color: var(--accent); }
+.entry.t-sun .btn-visit { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.t-sun .tabs button[aria-selected="true"] { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+/* Focus ring must show on the dark rooms */
+.entry-head a:focus-visible, .tabs button:focus-visible { outline-color: var(--accent, var(--fg)); }
+
+/* Entries */
+.entry { scroll-margin-top: 0; }
+.entry .wrap { display: flex; flex-direction: column; gap: 32px; padding-block: clamp(48px, 7vw, 80px); }
+.entry-head { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: end; }
+.entry h2 { margin: 6px 0 0; font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 6vw, 68px); line-height: 1.02; letter-spacing: -.01em; }
+.entry .btn-visit { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.entry-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px; align-items: start; }
+.shot { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.shot img { border-radius: 16px; border: 1.5px solid color-mix(in srgb, var(--fg) 25%, transparent); }
+.shot figcaption { font-size: 14px; opacity: .85; }
+/* Tall phone screenshots: cap the height on computers, keep full width on phones */
+@media (min-width: 641px) {
+  .shot-tall { align-items: center; }
+  .shot-tall img { max-height: 640px; width: auto; }
+  .shot-tall figcaption { text-align: center; }
+}
+.shot-placeholder { aspect-ratio: 4 / 3; border-radius: 16px; border: 2px dashed currentColor; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; font-size: 14px; opacity: .8; }
+
+/* Section tabs (progressive: without JS every section shows, stacked) */
+.sections { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.tabs { display: none; }
+.js .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs button { flex: none; white-space: nowrap; min-height: 44px; padding: 0 16px; border-radius: 999px; font: 500 14px var(--sans); cursor: pointer; border: 1.5px solid var(--fg); background: transparent; color: var(--fg); }
+.tabs button[aria-selected="true"] { background: var(--fg); color: var(--bg); }
+.panel { background: var(--panel); color: var(--panel-fg); border-radius: 20px; padding: clamp(20px, 3vw, 28px); display: flex; flex-direction: column; gap: 10px; }
+.panel h3 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 2.4vw, 26px); }
+.panel a { color: var(--panel-fg); text-underline-offset: 3px; }
+.js .panel[hidden] { display: none; }
+.js .panels { min-height: 260px; }
+.panels { display: flex; flex-direction: column; gap: 12px; }
+
+@media (max-width: 640px) {
+  .js .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
+  .js .tabs::-webkit-scrollbar { display: none; }
+  .js .panels { min-height: 0; }
+}
+
+/* Footer */
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; align-items: center; padding-block: 40px; color: var(--ink-soft); font-size: 15px; }
+.site-footer a { overflow-wrap: anywhere; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .card { transition: none; }
+}
