@@ -12,7 +12,35 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  <section class="market" aria-label="Stock price snapshot">
+    <div class="ticker" tabindex="0" role="group" aria-label="Stock prices">
+      <div class="ticker-track">
+      <ul class="ticker-list">
+        <li><strong>AAPL</strong> <span class="co">Apple</span> <span>$358.54</span> <span class="up"><span aria-hidden="true">▲</span> +0.83%</span></li>
+        <li><strong>MSFT</strong> <span class="co">Microsoft</span> <span>$492.85</span> <span class="up"><span aria-hidden="true">▲</span> +0.60%</span></li>
+        <li><strong>NVDA</strong> <span class="co">Nvidia</span> <span>$150.49</span> <span class="up"><span aria-hidden="true">▲</span> +0.80%</span></li>
+        <li><strong>AMZN</strong> <span class="co">Amazon</span> <span>$254.12</span> <span class="up"><span aria-hidden="true">▲</span> +3.96%</span></li>
+        <li><strong>GOOGL</strong> <span class="co">Alphabet</span> <span>$274.96</span> <span class="up"><span aria-hidden="true">▲</span> +0.68%</span></li>
+        <li><strong>META</strong> <span class="co">Meta</span> <span>$628.96</span> <span class="up"><span aria-hidden="true">▲</span> +3.13%</span></li>
+        <li><strong>TSLA</strong> <span class="co">Tesla</span> <span>$400.00</span> <span class="up"><span aria-hidden="true">▲</span> +5.22%</span></li>
+        <li><strong>JPM</strong> <span class="co">JPMorgan Chase</span> <span>$322.96</span> <span class="up"><span aria-hidden="true">▲</span> +1.96%</span></li>
+        <li><strong>GS</strong> <span class="co">Goldman Sachs</span> <span>$812.87</span> <span class="up"><span aria-hidden="true">▲</span> +1.48%</span></li>
+        <li><strong>MS</strong> <span class="co">Morgan Stanley</span> <span>$170.88</span> <span class="up"><span aria-hidden="true">▲</span> +1.99%</span></li>
+        <li><strong>BAC</strong> <span class="co">Bank of America</span> <span>$49.07</span> <span class="up"><span aria-hidden="true">▲</span> +1.09%</span></li>
+        <li><strong>BX</strong> <span class="co">Blackstone</span> <span>$121.96</span> <span class="up"><span aria-hidden="true">▲</span> +2.53%</span></li>
+        <li><strong>KKR</strong> <span class="co">KKR</span> <span>$95.78</span> <span class="up"><span aria-hidden="true">▲</span> +1.79%</span></li>
+        <li><strong>BLK</strong> <span class="co">BlackRock</span> <span>$1,166.96</span> <span class="up"><span aria-hidden="true">▲</span> +2.20%</span></li>
+        <li><strong>V</strong> <span class="co">Visa</span> <span>$429.56</span> <span class="up"><span aria-hidden="true">▲</span> +1.22%</span></li>
+        <li><strong>WMT</strong> <span class="co">Walmart</span> <span>$133.13</span> <span class="up"><span aria-hidden="true">▲</span> +0.90%</span></li>
+      </ul>
+      </div>
+    </div>
+    <div class="wrap market-note">
+      <p>Not live. Closing prices for Nov. 27, 2026, and change from the Nov. 25 close. Sources: Yahoo Finance and StockAnalysis.</p>
+      <button type="button" class="ticker-toggle" hidden>Pause ticker</button>
+    </div>
+  </section>
+  <header class="site-header" id="top">
     <div class="wrap">
       <a class="name" href="#top">Yemi Ikotun</a>
       <nav aria-label="Main">
@@ -23,8 +51,9 @@
     </div>
   </header>
 
-  <main id="main">
-  <section class="hero" id="top">
+  <main id="main" class="front-page">
+  <div class="profile">
+  <section class="hero">
     <div class="wrap">
       <div>
         <div class="name-row">
@@ -43,14 +72,14 @@
       </div>
     </div>
   </section>
-
   <section class="approach" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <h2 id="about-title">How I work with AI</h2>
       <p>AI is gradually becoming part of all aspects of life, whether it is personal, academic, or, now, professional. As an incoming lawyer, I am interested in being at the forefront of the intersection of AI and the law. I am very fortunate that I was able to take AI and Legal Reasoning when I did, as I was able to learn quickly how AI relates not only to the legal world, but also how it can be utilized for my personal interests, both career and professional, as well as my study habits. Outside of the assignments in class, I was able to create three separate projects that related to my professional interests, academic needs, and personal interests outside of the classroom.</p>
     </div>
   </section>
-
+  </div>
+  <div class="stories">
   <section class="cards" id="work" aria-label="Entries">
     <div class="wrap">
       <a class="card t-forest" href="#corporate-101">
@@ -67,6 +96,11 @@
       </a>
     </div>
   </section>
+
+
+
+
+
 
   <article class="entry t-forest" id="corporate-101" aria-labelledby="corporate-101-title">
     <div class="wrap">
@@ -259,6 +293,7 @@
       </div>
     </div>
   </article>
+  </div>
   </main>
 
   <footer class="site-footer" id="contact">
